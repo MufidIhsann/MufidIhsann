@@ -1,24 +1,28 @@
-<p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Muhammad Mufid Ihsan (Kapten), AI-Software Engineer">
-</p>
+# Muhammad Mufid Ihsan
 
-<p align="center">
-  <a href="https://www.instagram.com/mufidihsann"><img src="https://img.shields.io/badge/Instagram-16233D?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://www.tiktok.com/@mufidihsann"><img src="https://img.shields.io/badge/TikTok-16233D?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
-  <a href="https://www.linkedin.com/in/mufidihsann"><img src="https://img.shields.io/badge/LinkedIn-16233D?style=for-the-badge" alt="LinkedIn"></a>
-</p>
+AI-Software Engineer yang membangun aplikasi web, mobile, dan AI
 
-## Tentang Saya
+Mahasiswa Teknik Informatika, Universitas Muhammadiyah Riau, angkatan 2024
 
-Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Fokus saya di **AI engineering**, **machine learning**, dan **software development**: membangun produk yang cerdas sekaligus enak dipakai.
+[LinkedIn](https://www.linkedin.com/in/mufidihsann) · [Instagram](https://www.instagram.com/mufidihsann) · [TikTok](https://www.tiktok.com/@mufidihsann)
 
-<p align="center">
-  <img src="./assets/skills.svg" width="100%" alt="Emblem skill 3D">
-</p>
+## Skill
 
-## Model 3D Interaktif
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg">
+  <img src="./assets/skills-light.svg" width="444" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel">
+</picture>
 
-> Kota kontribusi saya: tiap menara adalah satu hari aktif. Geser untuk memutar, scroll untuk zoom.
+## Proyek dan program
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/log-dark.svg">
+  <img src="./assets/log-light.svg" width="444" alt="Proyek: MOI Brands, Penyaringan kandidat rekrutmen dengan AI; SmartCafe, Website 3D untuk brand coffee shop; Daily Habit Tracker, Aplikasi kebiasaan dengan gamifikasi; Portofolio pribadi, Profil, proyek, dan sertifikat. Program: Coding Camp 2026, AWS AI Academy 2026, Microsoft Elevate AI, Asah 2026">
+</picture>
+
+## Kontribusi
+
+Tiap menara adalah satu hari aktif. Model bisa diputar dan diperbesar
 
 <!-- STL:START -->
 ```stl
@@ -5277,56 +5281,6 @@ endsolid kontribusi
 ```
 <!-- STL:END -->
 
-## Proyek Pilihan
+<img src="./metrics.isocalendar.svg" width="100%" alt="Kalender kontribusi isometrik">
 
-<details open>
-<summary><b>MOI Brands: AI Recruitment Screening</b></summary>
-<br>
-
-Proyek capstone untuk penyaringan kandidat rekrutmen berbasis AI.
-
-</details>
-
-<details>
-<summary><b>SmartCafe: website 3D sinematik</b> (dalam pengerjaan)</summary>
-<br>
-
-Website imersif untuk brand coffee shop dengan React, TypeScript, Tailwind CSS, GSAP, dan React Three Fiber.
-
-</details>
-
-<details>
-<summary><b>Daily Habit Tracker</b></summary>
-<br>
-
-Aplikasi mobile React Native + Expo dengan gamifikasi, mood tracking, tema gelap/terang, dan Supabase.
-
-</details>
-
-<details>
-<summary><b>Portofolio Pribadi</b> (dalam pengembangan)</summary>
-<br>
-
-Portofolio dengan React/Vite, Supabase, dan Vercel.
-
-</details>
-
-## Perjalanan Belajar
-
-| Program | Fokus |
-|---|---|
-| Coding Camp 2026 by DBS Foundation (Dicoding) | AI Engineer |
-| AWS AI Academy 2026 | AI |
-| Microsoft Elevate AI | AI |
-| Asah 2026 | Pengembangan kompetensi |
-
-## Kontribusi dalam 3D
-
-<p align="center">
-  <img src="./metrics.isocalendar.svg" width="100%" alt="Kalender kontribusi isometrik">
-</p>
-
-<p align="center">
-  <img src="./metrics.languages.svg" width="49%" alt="Bahasa pemrograman yang dipakai">
-  <img src="./metrics.achievements.svg" width="49%" alt="Pencapaian GitHub">
-</p>
+<img src="./metrics.languages.svg" width="444" alt="Bahasa pemrograman yang dipakai">
