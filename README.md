@@ -4,7 +4,7 @@ AI-Software Engineer yang membangun aplikasi web, mobile, dan AI
 
 Mahasiswa Teknik Informatika, Universitas Muhammadiyah Riau, angkatan 2024
 
-[LinkedIn](https://www.linkedin.com/in/mufidihsann) · [Instagram](https://www.instagram.com/mufidihsann) · [TikTok](https://www.tiktok.com/@mufidihsann)
+[LinkedIn](https://www.linkedin.com/in/mufidihsann) 
 
 ## Skill
 
