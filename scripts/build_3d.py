@@ -1,4 +1,4 @@
-"""Bangun grafik kontribusi 3D (SVG animasi + model STL interaktif) untuk README."""
+"""Bangun model STL interaktif dari kontribusi GitHub untuk README."""
 import datetime as dt
 import json
 import math
@@ -9,7 +9,6 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT = "'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"
 
 
 def fetch(user, token):
@@ -75,60 +74,12 @@ def make_stl(weeks, peak):
     return "".join(out)
 
 
-# ---------- SVG isometrik ----------
-def make_svg(weeks, total, peak, note):
-    s, ox, oy = 19, 175, 190
-    c = math.cos(math.pi / 6)
-    iso = lambda i, j, z=0: (ox + (i - j) * c * s, oy + (i + j) * 0.5 * s - z)
-    poly = lambda pts, fill: '<polygon points="%s" fill="%s"/>' % (" ".join("%.1f,%.1f" % p for p in pts), fill)
-    shades = [("#172440", "#101a30", "#131f38"), ("#2c4a80", "#1a2d50", "#223a66"),
-              ("#3d68b4", "#24406f", "#305391"), ("#5b8def", "#2f5396", "#4470c4"),
-              ("#a9c6ff", "#5278c0", "#7aa0e8")]
-    cells = []
-    for w, week in enumerate(weeks):
-        for day in week:
-            cells.append((w + day["weekday"], w, day["weekday"], day["contributionCount"]))
-    bars = []
-    for _, i, j, n in sorted(cells):  # dari belakang ke depan
-        z = 3 if not n else 8 + 100 * math.sqrt(n / peak)
-        level = 0 if not n else min(4, 1 + int(3.999 * n / peak))
-        top, left, right = shades[level]
-        g = .86
-        a, b, d, e = (i, j), (i + g, j), (i + g, j + g), (i, j + g)
-        shape = (poly([iso(*e, z), iso(*d, z), iso(*d), iso(*e)], left)
-                 + poly([iso(*b, z), iso(*d, z), iso(*d), iso(*b)], right)
-                 + poly([iso(*a, z), iso(*b, z), iso(*d, z), iso(*e, z)], top))
-        if n:
-            shape = '<g class="r" style="animation-delay:%.2fs">%s</g>' % (i * .025, shape)
-        bars.append(shape)
-    active = sum(1 for cell in cells if cell[3])
-    best = max((cell[3] for cell in cells), default=0)
-    stats = "".join(
-        f'<text x="{x}" y="92" font-size="34" font-weight="700" fill="#E8EEF7">{v}</text>'
-        f'<text x="{x}" y="116" font-size="14" fill="#8FA3C4">{k}</text>'
-        for x, v, k in ((780, total, "kontribusi"), (930, active, "hari aktif"), (1050, best, "terbanyak sehari")))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Kontribusi GitHub 3D: {total} kontribusi">
-<style>text{{font-family:{FONT}}}
-.r{{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}}
-@keyframes rise{{from{{transform:scaleY(.05);opacity:.2}}to{{transform:scaleY(1);opacity:1}}}}
-@media (prefers-reduced-motion:reduce){{.r{{animation:none}}}}</style>
-<rect width="1200" height="800" rx="18" fill="#0B1220"/>
-<text x="40" y="56" font-size="22" font-weight="700" fill="#E8EEF7">Kontribusi dalam 3D</text>
-<text x="40" y="82" font-size="14" fill="#8FA3C4">{note}</text>
-{stats}
-{"".join(bars)}
-</svg>'''
-
-
 def main():
     if "--placeholder" in sys.argv:
-        weeks, total = empty_year()
-        note = "Menunggu data: jalankan workflow di tab Actions"
+        weeks, _ = empty_year()
     else:
-        weeks, total = fetch(os.environ["USERNAME"], os.environ["GITHUB_TOKEN"])
-        note = "52 minggu terakhir · diperbarui %s" % dt.date.today().strftime("%d-%m-%Y")
+        weeks, _ = fetch(os.environ["USERNAME"], os.environ["GITHUB_TOKEN"])
     peak = max((d["contributionCount"] for w in weeks for d in w), default=0) or 1
-    (ROOT / "assets" / "contrib-3d.svg").write_text(make_svg(weeks, total, peak, note), encoding="utf-8")
 
     readme = ROOT / "README.md"
     block = "<!-- STL:START -->\n```stl\n%s```\n<!-- STL:END -->" % make_stl(weeks, peak)

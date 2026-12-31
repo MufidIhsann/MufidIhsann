@@ -13,43 +13,7 @@
 Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Fokus saya di **AI engineering**, **machine learning**, dan **software development**: membangun produk yang cerdas sekaligus enak dipakai.
 
 <p align="center">
-  <img src="./assets/stack.svg" width="100%" alt="Tech stack">
-</p>
-
-## Emblem Skill
-
-<p align="center">
-  <b>AI & Backend</b><br>
-  <img src="https://img.shields.io/badge/Gemini%20API-16233D?style=for-the-badge&logo=googlegemini&logoColor=8FB4FF" alt="Gemini API">
-  <img src="https://img.shields.io/badge/Express-16233D?style=for-the-badge&logo=express&logoColor=8FB4FF" alt="Express">
-  <img src="https://img.shields.io/badge/Supabase-16233D?style=for-the-badge&logo=supabase&logoColor=8FB4FF" alt="Supabase">
-</p>
-
-<p align="center">
-  <b>Web</b><br>
-  <img src="https://img.shields.io/badge/React-16233D?style=for-the-badge&logo=react&logoColor=8FB4FF" alt="React">
-  <img src="https://img.shields.io/badge/Vite-16233D?style=for-the-badge&logo=vite&logoColor=8FB4FF" alt="Vite">
-  <img src="https://img.shields.io/badge/TypeScript-16233D?style=for-the-badge&logo=typescript&logoColor=8FB4FF" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-16233D?style=for-the-badge&logo=tailwindcss&logoColor=8FB4FF" alt="Tailwind CSS">
-</p>
-
-<p align="center">
-  <b>Mobile</b><br>
-  <img src="https://img.shields.io/badge/React%20Native-16233D?style=for-the-badge&logo=react&logoColor=8FB4FF" alt="React Native">
-  <img src="https://img.shields.io/badge/Expo-16233D?style=for-the-badge&logo=expo&logoColor=8FB4FF" alt="Expo">
-</p>
-
-<p align="center">
-  <b>3D & Motion</b><br>
-  <img src="https://img.shields.io/badge/Three.js-16233D?style=for-the-badge&logo=threedotjs&logoColor=8FB4FF" alt="Three.js">
-  <img src="https://img.shields.io/badge/GSAP-16233D?style=for-the-badge&logo=gsap&logoColor=8FB4FF" alt="GSAP">
-  <img src="https://img.shields.io/badge/Framer%20Motion-16233D?style=for-the-badge&logo=framer&logoColor=8FB4FF" alt="Framer Motion">
-</p>
-
-<p align="center">
-  <b>Core & Deploy</b><br>
-  <img src="https://img.shields.io/badge/Java-16233D?style=for-the-badge&logo=openjdk&logoColor=8FB4FF" alt="Java">
-  <img src="https://img.shields.io/badge/Vercel-16233D?style=for-the-badge&logo=vercel&logoColor=8FB4FF" alt="Vercel">
+  <img src="./assets/skills.svg" width="100%" alt="Emblem skill 3D">
 </p>
 
 ## Model 3D Interaktif
@@ -5356,6 +5320,13 @@ Portofolio dengan React/Vite, Supabase, dan Vercel.
 | Microsoft Elevate AI | AI |
 | Asah 2026 | Pengembangan kompetensi |
 
+## Kontribusi dalam 3D
+
 <p align="center">
-  <img src="./assets/contrib-3d.svg" width="100%" alt="Grafik kontribusi GitHub dalam 3D">
+  <img src="./metrics.isocalendar.svg" width="100%" alt="Kalender kontribusi isometrik">
+</p>
+
+<p align="center">
+  <img src="./metrics.languages.svg" width="49%" alt="Bahasa pemrograman yang dipakai">
+  <img src="./metrics.achievements.svg" width="49%" alt="Pencapaian GitHub">
 </p>
