@@ -2,7 +2,7 @@
 
 AI-Software Engineer yang membangun aplikasi web, mobile, dan AI
 
-Mahasiswa Teknik Informatika, Universitas Muhammadiyah Riau, angkatan 2024
+Mahasiswa Teknik Informatika, Universitas Muhammadiyah Riau.
 
 [LinkedIn](https://www.linkedin.com/in/mufidihsann) 
 
