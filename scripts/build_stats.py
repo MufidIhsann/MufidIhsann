@@ -279,9 +279,9 @@ def main():
 
     ASSETS.mkdir(exist_ok=True)
     cal = fetch_contributions(user, token)
-    (ASSETS / "contrib.svg").write_text(build_contrib_svg(cal), encoding="utf-8")
+    (ASSETS / "contrib-3d.svg").write_text(build_contrib_svg(cal), encoding="utf-8")
     (ASSETS / "languages.svg").write_text(build_languages_svg(fetch_languages(user, token)), encoding="utf-8")
-    print("assets/contrib.svg dan assets/languages.svg diperbarui")
+    print("assets/contrib-3d.svg dan assets/languages.svg diperbarui")
 
 
 if __name__ == "__main__":

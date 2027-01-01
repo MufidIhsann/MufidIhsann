@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Muhammad Mufid Ihsan, AI Engineer Cohort at Asah Led by Dicoding Supported by Goto | Informatics Engineering Student at Universitas Muhammadiyah Riau">
+  <img src="./assets/hero-banner.svg" width="100%" alt="Muhammad Mufid Ihsan, AI Engineer Cohort at Asah Led by Dicoding Supported by Goto | Informatics Engineering Student at Universitas Muhammadiyah Riau">
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@ Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 202
 ## Kontribusi
 
 <p align="center">
-  <img src="./assets/contrib.svg" width="100%" alt="Kalender kontribusi 3D berputar pelan, 12 bulan terakhir">
+  <img src="./assets/contrib-3d.svg" width="100%" alt="Kalender kontribusi 3D berputar pelan, 12 bulan terakhir">
 </p>
 
 ## Bahasa pemrograman
