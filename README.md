@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/desk-hero.webp" width="100%" alt="Muhammad Mufid Ihsan. AI Engineer Cohort at Asah. Led by Dicoding Supported by Goto | Informatics Engineering Student at Universitas Muhammadiyah Riau.">
+  <img src="./assets/studio-hero.webp" width="100%" alt="Muhammad Mufid Ihsan. AI Engineer Cohort at Asah. Led by Dicoding Supported by Goto | Informatics Engineering Student at Universitas Muhammadiyah Riau.">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@ Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 202
 ## Skill
 
 <p align="center">
-  <img src="./assets/desk-skills.webp" width="100%" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel. Tools: OpenCode, DeepSeek, Hermes, Claude Code">
+  <img src="./assets/studio-skills.webp" width="100%" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel. Tools: OpenCode, DeepSeek, Hermes, Claude Code">
 </p>
 
 ## Proyek dan program
@@ -35,11 +35,11 @@ Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 202
 ## Kontribusi
 
 <p align="center">
-  <img src="./assets/desk-contrib.webp" width="100%" alt="Kalender kontribusi 3D berbentuk balok kayu di atas alas kertas, 12 bulan terakhir">
+  <img src="./assets/studio-contrib.webp" width="100%" alt="Kalender kontribusi 3D: balok amber yang menyala di atas papan gelap, 12 bulan terakhir">
 </p>
 
 ## Bahasa pemrograman
 
 <p align="center">
-  <img src="./assets/desk-languages.webp" width="100%" alt="Komposisi bahasa pemrograman di repo publik: TypeScript, Python, Jupyter Notebook, CSS, JavaScript, HTML">
+  <img src="./assets/studio-languages.webp" width="100%" alt="Komposisi bahasa pemrograman di repo publik: TypeScript, Python, Jupyter Notebook, CSS, JavaScript, HTML">
 </p>

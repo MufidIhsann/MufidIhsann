@@ -8,16 +8,16 @@ import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ASSETS = path.join(ROOT, 'assets');
-const HEIGHTS = { hero: 420, skills: 560, contrib: 560, languages: 260 };
+const HEIGHTS = { hero: 460, skills: 580, contrib: 580, languages: 260 };
 const ANIM = {
   hero: { frames: 60, fps: 15, quality: 74 },
   contrib: { frames: 36, fps: 12, quality: 76 },
 };
 const TARGET = {
-  hero: 'desk-hero.webp',
-  skills: 'desk-skills.webp',
-  contrib: 'desk-contrib.webp',
-  languages: 'desk-languages.webp',
+  hero: 'studio-hero.webp',
+  skills: 'studio-skills.webp',
+  contrib: 'studio-contrib.webp',
+  languages: 'studio-languages.webp',
 };
 
 const MIME = {
