@@ -40,8 +40,8 @@ Tahun ini saya ikut Asah 2026 (Next-Gen AI Engineer, led by Dicoding) dan MBKM C
 
 ### Experience
 
-- **Asah 2026** · Next-Gen AI Engineer, led by Dicoding, didukung GoTo
-- **CodingCamp 2026** · AI Engineer, DBS Foundation x Dicoding
+- **Asah led by Dicoding Supported by GoTo** · Next-Gen AI Engineer 
+- **CodingCamp x DBS Foundation by Dicoding** · AI Engineer
 - **Microsoft Elevate AI** · Microsoft
 - **AWS AI Academy 2026**
 
