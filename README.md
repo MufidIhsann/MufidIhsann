@@ -8,7 +8,7 @@
 
 ## Tentang Saya
 
-Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Fokus saya di **AI engineering**, **machine learning**, dan **software development**: membangun produk yang cerdas sekaligus enak dipakai.
+Informatics Engineering Student | Next-Gen AI Engineer at Asah led by Dicoding | AI & Software Development Enthusiast.
 
 ## Skill
 
