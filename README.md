@@ -1,21 +1,39 @@
-# Muhammad Mufid Ihsan
+<p align="center">
+  <img src="./assets/hero.svg" width="100%" alt="Muhammad Mufid Ihsan, AI-Software Engineer">
+</p>
 
-AI-Software Engineer yang membangun aplikasi web, mobile, dan AI.
+<p align="center">
+  <a href="https://www.linkedin.com/in/mufidihsann"><img src="https://img.shields.io/badge/LinkedIn-16233D?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://mufidihsann.my.id"><img src="https://img.shields.io/badge/mufidihsann.my.id-16233D?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"></a>
+</p>
 
-Mahasiswa Teknik Informatika, Universitas Muhammadiyah Riau.
+## Tentang Saya
 
-[LinkedIn](https://www.linkedin.com/in/mufidihsann) · [mufidihsann.my.id](https://mufidihsann.my.id)
+Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Fokus saya di **AI engineering**, **machine learning**, dan **software development**: membangun produk yang cerdas sekaligus enak dipakai.
 
 ## Skill
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg">
-  <img src="./assets/skills-light.svg" width="444" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel">
-</picture>
+<p align="center">
+  <img src="./assets/skills.svg" width="100%" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel">
+</p>
 
 ## Proyek dan program
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/log-dark.svg">
-  <img src="./assets/log-light.svg" width="444" alt="Proyek: MOI Brands, Penyaringan kandidat rekrutmen dengan AI; SmartCafe, Website 3D untuk brand coffee shop; Daily Habit Tracker, Aplikasi kebiasaan dengan gamifikasi; Portofolio pribadi, Profil, proyek, dan sertifikat. Program: Coding Camp 2026, AWS AI Academy 2026, Microsoft Elevate AI, Asah 2026">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/log-dark.svg">
+    <img src="./assets/log-light.svg" width="520" alt="Proyek: MOI Brands, Penyaringan kandidat rekrutmen dengan AI; SmartCafe, Website 3D untuk brand coffee shop; Daily Habit Tracker, Aplikasi kebiasaan dengan gamifikasi; Portofolio pribadi, Profil, proyek, dan sertifikat. Program: Coding Camp 2026, AWS AI Academy 2026, Microsoft Elevate AI, Asah 2026">
+  </picture>
+</p>
+
+## Kontribusi
+
+<p align="center">
+  <img src="./assets/contrib.svg" width="100%" alt="Kalender kontribusi isometrik 12 bulan terakhir">
+</p>
+
+## Bahasa pemrograman
+
+<p align="center">
+  <img src="./assets/languages.svg" width="100%" alt="Bahasa pemrograman yang dipakai di repo publik">
+</p>

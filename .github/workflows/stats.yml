@@ -1,0 +1,31 @@
+name: Statistik profil
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 01.00 WIB
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_stats.py"
+      - ".github/workflows/stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Commit dan push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contrib.svg assets/languages.svg
+          git diff --cached --quiet || git commit -m "chore: perbarui statistik profil"
+          git push
