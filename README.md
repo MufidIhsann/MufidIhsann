@@ -14,7 +14,7 @@ Saya mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 202
 ## Skill
 
 <p align="center">
-  <img src="./assets/skills.svg" width="100%" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel">
+  <img src="./assets/skills.svg" width="100%" alt="Skill: Gemini API, Express, Supabase, React, Vite, TypeScript, Tailwind CSS, React Native, Expo, Three.js, GSAP, Framer Motion, Java, Vercel. Tools: OpenCode, DeepSeek, Hermes, Claude Code">
 </p>
 
 ## Proyek dan program
