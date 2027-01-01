@@ -8,7 +8,7 @@
 
 ## Tentang Saya
 
-Mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Sehari-hari belajar dan mengerjakan proyek di jalur AI engineering: melatih model, membungkusnya jadi API, lalu membangun antarmuka yang enak dipakai.
+Informatics Engineering Student | Next-Gen AI Engineer at Asah led by Dicoding | AI & Software Development Enthusiast.
 
 Tahun ini saya ikut Asah 2026 (Next-Gen AI Engineer, led by Dicoding) dan MBKM Coding Camp 2026 bersama DBS Foundation. Di luar itu, saya suka ngoprek web, mobile, dan 3D.
 
