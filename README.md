@@ -10,7 +10,7 @@
 
 Informatics Engineering Student | Next-Gen AI Engineer at Asah led by Dicoding | AI & Software Development Enthusiast.
 
-This year, I am participating in Asah 2026 (Next-Gen AI Engineer, led by Dicoding) and the MBKM Coding Camp 2026 in collaboration with the DBS Foundation. Beyond that, I enjoy tinkering with web, mobile, and 3D development.
+This year, I am participating in Asah led by Dicoding Supported by goto (Next-Gen AI Engineer) and the CodingCamp X DBS Foundation by Dicoding in collaboration with the DBS Foundation. Beyond that, I enjoy tinkering with web, mobile, and 3D development.
 
 ## Skills And Tools
 
