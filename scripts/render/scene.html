@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>render</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/scripts/render/scene.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/scripts/render/node_modules/three/build/three.module.js",
+        "three/addons/": "/scripts/render/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="overlay"></div>
+    <div id="vignette"></div>
+    <div id="grain"></div>
+  </div>
+  <script type="module" src="/scripts/render/scene.js"></script>
+</body>
+</html>

@@ -1,13 +1,19 @@
-name: Statistik profil
+name: Aset profil
 
 on:
   schedule:
-    - cron: "0 18 * * *"   # 01.00 WIB
+    - cron: "0 18 * * 0"   # Minggu 01.00 WIB
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "scripts/build_stats.py"
+      - "scripts/render/fetch-stats.mjs"
+      - "scripts/render/render.mjs"
+      - "scripts/render/scene.js"
+      - "scripts/render/scene.css"
+      - "scripts/render/scene.html"
+      - "scripts/render/package.json"
+      - "scripts/render/package-lock.json"
       - ".github/workflows/stats.yml"
 
 permissions:
@@ -18,15 +24,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/build_stats.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/render/package-lock.json
+      - name: Pasang webp dan Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webp
+          cd scripts/render
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Ambil data GitHub
+        run: node scripts/render/fetch-stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
+      - name: Render kontribusi dan bahasa
+        run: node scripts/render/render.mjs contrib languages
       - name: Commit dan push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contrib-3d.svg assets/languages.svg
-          git diff --cached --quiet || git commit -m "chore: perbarui statistik profil"
+          git add assets/desk-contrib.webp assets/desk-languages.webp
+          git diff --cached --quiet || git commit -m "chore: perbarui kontribusi dan bahasa"
           git pull --rebase
           git push

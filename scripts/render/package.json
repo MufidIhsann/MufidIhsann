@@ -1,0 +1,16 @@
+{
+  "name": "profile-desk-render",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stats": "node fetch-stats.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.4",
+    "@fontsource/dm-mono": "^6.0.1",
+    "playwright": "^1.66.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

@@ -1,1 +1,4 @@
 .DS_Store
+
+scripts/render/node_modules/
+scripts/render/.data/
