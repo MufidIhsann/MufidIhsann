@@ -8,7 +8,9 @@
 
 ## Tentang Saya
 
-Informatics Engineering Student | Next-Gen AI Engineer at Asah led by Dicoding | AI & Software Development Enthusiast.
+Mahasiswa Teknik Informatika di Universitas Muhammadiyah Riau (angkatan 2024). Sehari-hari belajar dan mengerjakan proyek di jalur AI engineering: melatih model, membungkusnya jadi API, lalu membangun antarmuka yang enak dipakai.
+
+Tahun ini saya ikut Asah 2026 (Next-Gen AI Engineer, led by Dicoding) dan MBKM Coding Camp 2026 bersama DBS Foundation. Di luar itu, saya suka ngoprek web, mobile, dan 3D.
 
 ## Skill
 
@@ -20,17 +22,28 @@ Informatics Engineering Student | Next-Gen AI Engineer at Asah led by Dicoding |
 
 ### Proyek
 
-1. **MOI Brands**: penyaringan kandidat rekrutmen dengan AI. `Capstone`
-2. **SmartCafe**: website 3D untuk brand coffee shop. `React · GSAP · R3F` (sedang dikerjakan)
-3. **Daily Habit Tracker**: aplikasi kebiasaan dengan gamifikasi. `React Native · Expo · Supabase`
-4. **Portofolio pribadi**: profil, proyek, dan sertifikat. `React · Vite · Supabase` (sedang dikembangkan)
+1. **MOI Brands: AI recruitment screening** · Capstone Asah 2026  
+   Model penilaian kandidat untuk HR MOI Brands: skor kecocokan, skill yang cocok, dan alasan penilaian lewat REST API. Bagian saya: feature engineering, rubrik penilaian, latih XGBoost + LightGBM, kalibrasi ambang, sampai deploy FastAPI di Docker.  
+   `Python · scikit-learn · XGBoost · LightGBM · FastAPI · Docker` · [demo](https://moibrands.vercel.app/) · [repo](https://github.com/MufidIhsann/MOI-Model)
+
+2. **SmartCafe** · konsep website 3D coffee shop, masih dikerjakan  
+   Website scroll-driven dengan menu kartu 3D, showcase ruangan yang di-pin, dan galeri horizontal.  
+   `React · Vite · TypeScript · Tailwind CSS · GSAP · Framer Motion · React Three Fiber`
+
+3. **Portofolio pribadi** · dunia 3D interaktif  
+   Satu kanvas WebGL yang mengikuti scroll dari motherboard ke neural network, sertifikat, galeri proyek, sampai kontak. Arah visual dan konten saya, implementasi dibantu AI.  
+   `React · Vite · TypeScript · Three.js · React Three Fiber · GSAP · Lenis` · [repo](https://github.com/MufidIhsann/Mufid-Portfolio-website)
+
+4. **Daily Habit Tracker** · aplikasi mobile  
+   Pencatat kebiasaan dengan gamifikasi, mood tracking, dan tema terang/gelap. Kodenya belum dipublikasikan.  
+   `React Native · Expo · Supabase`
 
 ### Program
 
-- **Coding Camp 2026**: AI Engineer, DBS Foundation
+- **Asah 2026** · Next-Gen AI Engineer, led by Dicoding, didukung GoTo
+- **MBKM Coding Camp 2026** · AI Engineer, DBS Foundation x Dicoding
+- **Microsoft Elevate AI** · Microsoft
 - **AWS AI Academy 2026**
-- **Microsoft Elevate AI**
-- **Asah 2026**: AI Engineer Cohort, led by Dicoding, supported by Goto
 
 ## Kontribusi
 
