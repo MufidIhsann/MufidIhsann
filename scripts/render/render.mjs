@@ -10,14 +10,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const ASSETS = path.join(ROOT, 'assets');
 const HEIGHTS = { hero: 460, skills: 580, contrib: 580, languages: 260 };
 const ANIM = {
-  hero: { frames: 60, fps: 15, quality: 74 },
-  contrib: { frames: 36, fps: 12, quality: 76 },
+  hero: { fps: 15, quality: 78 },
+  skills: { fps: 12, quality: 82 },
+  contrib: { fps: 12, quality: 80 },
+  languages: { fps: 12, quality: 86 },
 };
 const TARGET = {
-  hero: 'studio-hero.webp',
-  skills: 'studio-skills.webp',
-  contrib: 'studio-contrib.webp',
-  languages: 'studio-languages.webp',
+  hero: 'reel-hero.webp',
+  skills: 'reel-skills.webp',
+  contrib: 'reel-contrib.webp',
+  languages: 'reel-languages.webp',
 };
 
 const MIME = {

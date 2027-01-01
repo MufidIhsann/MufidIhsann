@@ -285,6 +285,11 @@ html, body {
   height: 260px;
   background: radial-gradient(ellipse at 18% 0%, #2a2018 0%, #191410 52%, #120e0c 100%);
 }
+.lang-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 11, 9, 0.8) 0%, rgba(15, 11, 9, 0.5) 44%, rgba(15, 11, 9, 0.86) 100%);
+}
 .lang-wrap {
   position: absolute;
   inset: 0;
@@ -308,15 +313,30 @@ html, body {
   color: var(--dim);
 }
 .lang-bar {
+  position: relative;
   display: flex;
   gap: 4px;
-  height: 12px;
+  height: 13px;
   width: 100%;
+  overflow: hidden;
 }
 .lang-seg {
   height: 100%;
-  border-radius: 2px;
+  border-radius: 3px;
   min-width: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+.lang-sheen {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 0;
+  width: 210px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 246, 230, 0.6), rgba(255, 255, 255, 0));
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
 }
 .lang-grid {
   display: grid;

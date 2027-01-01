@@ -9,6 +9,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const W = 1200;
 const HEIGHTS = { hero: 460, skills: 580, contrib: 580, languages: 260 };
 const BG = 0x120e0c;
+const SS = 1.5;
 const view = new URLSearchParams(location.search).get('view') || 'hero';
 const H = HEIGHTS[view];
 const stage = document.getElementById('stage');
@@ -117,6 +118,70 @@ function speckleTexture(base = '#e6d9c4', seed = 7) {
   });
 }
 
+function softDiscTexture() {
+  return canvasTex(128, 128, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.55)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  });
+}
+
+function smokeTexture() {
+  return canvasTex(160, 160, (ctx, w, h) => {
+    const R = rng(53);
+    for (let i = 0; i < 16; i++) {
+      const x = w / 2 + (R() - 0.5) * 46;
+      const y = h / 2 + (R() - 0.5) * 46;
+      const r = 24 + R() * 30;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.26)');
+      g.addColorStop(0.55, 'rgba(255,255,255,0.1)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+}
+
+function grainBumpTexture(seed = 61, size = 512, lines = 70) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, size, size);
+  const R = rng(seed);
+  for (let i = 0; i < lines; i++) {
+    const y0 = R() * size;
+    ctx.beginPath();
+    ctx.moveTo(0, y0);
+    for (let x = 0; x <= size; x += 16) {
+      ctx.lineTo(x, y0 + Math.sin(x * 0.012 + i * 0.9) * 5 + (R() - 0.5) * 4);
+    }
+    ctx.strokeStyle = R() > 0.5 ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 0.8 + R() * 2.2;
+    ctx.stroke();
+  }
+  const img = ctx.getImageData(0, 0, size, size);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = (R() - 0.5) * 24;
+    const v = Math.max(0, Math.min(255, img.data[i] + n));
+    img.data[i] = v;
+    img.data[i + 1] = v;
+    img.data[i + 2] = v;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
 function strawTexture() {
   return canvasTex(512, 512, (ctx, w, h) => {
     ctx.fillStyle = '#c89b56';
@@ -142,11 +207,11 @@ function newRenderer() {
     alpha: false,
     preserveDrawingBuffer: true,
   });
-  renderer.setPixelRatio(1);
+  renderer.setPixelRatio(SS);
   renderer.setSize(W, H, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   return renderer;
@@ -162,7 +227,7 @@ function setupEnvironment(scene, renderer, intensity = 0.24) {
 
 function makeComposer(renderer, scene, camera, strength = 0.34, radius = 0.7, threshold = 0.82) {
   const composer = new EffectComposer(renderer);
-  composer.setPixelRatio(1);
+  composer.setPixelRatio(SS);
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), strength, radius, threshold));
@@ -172,13 +237,16 @@ function makeComposer(renderer, scene, camera, strength = 0.34, radius = 0.7, th
 
 function addStudioShell(scene, wallZ = -3.5) {
   const deskTex = repeatTex(darkWoodTexture(11, '#3b2619', '#22140d'), 3.2, 2.2);
+  const deskBump = repeatTex(grainBumpTexture(61, 1024, 85), 3.2, 2.2);
   const deskMat = new THREE.MeshPhysicalMaterial({
     map: deskTex,
-    roughness: 0.47,
+    bumpMap: deskBump,
+    bumpScale: 0.2,
+    roughness: 0.43,
     metalness: 0,
-    clearcoat: 0.28,
-    clearcoatRoughness: 0.44,
-    envMapIntensity: 0.55,
+    clearcoat: 0.34,
+    clearcoatRoughness: 0.34,
+    envMapIntensity: 0.72,
   });
   const desk = new THREE.Mesh(new THREE.PlaneGeometry(44, 28), deskMat);
   desk.rotation.x = -Math.PI / 2;
@@ -186,7 +254,14 @@ function addStudioShell(scene, wallZ = -3.5) {
   scene.add(desk);
 
   const wallTex = repeatTex(plasterTexture(), 4, 3);
-  const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 1, metalness: 0 });
+  const wallBump = repeatTex(grainBumpTexture(71, 512, 18), 4, 3);
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: wallTex,
+    bumpMap: wallBump,
+    bumpScale: 0.28,
+    roughness: 1,
+    metalness: 0,
+  });
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(44, 22), wallMat);
   wall.position.set(0, 10, wallZ);
   wall.receiveShadow = true;
@@ -213,8 +288,9 @@ function addDust(scene, count, bounds, opacity = 0.5) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const mat = new THREE.PointsMaterial({
+    map: softDiscTexture(),
     color: 0xffcf9a,
-    size: 0.026,
+    size: 0.05,
     sizeAttenuation: true,
     transparent: true,
     opacity,
@@ -265,8 +341,8 @@ function createLamp({
   penumbra = 0.9,
   pointIntensity = 2.2,
 }) {
-  const brass = new THREE.MeshStandardMaterial({ color: 0xc9a15e, metalness: 1, roughness: 0.3 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x241f1b, metalness: 0.72, roughness: 0.4 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xc9a15e, metalness: 1, roughness: 0.22, envMapIntensity: 1.25 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x241f1b, metalness: 0.8, roughness: 0.34, envMapIntensity: 1.1 });
   const baseV = new THREE.Vector3(...base);
   const elbowV = new THREE.Vector3(...elbow);
   const shadeV = new THREE.Vector3(...shade);
@@ -357,8 +433,8 @@ function createLamp({
   spot.position.copy(shadeV).addScaledVector(dir, 0.3);
   spot.target.position.copy(targetV);
   spot.castShadow = true;
-  spot.shadow.mapSize.set(2048, 2048);
-  spot.shadow.bias = -0.0005;
+  spot.shadow.mapSize.set(4096, 4096);
+  spot.shadow.bias = -0.0004;
   spot.shadow.normalBias = 0.02;
   spot.shadow.radius = 4;
   spot.shadow.camera.near = 0.4;
@@ -378,10 +454,12 @@ function makeMug({ position, scale = 1, rotationY = 0 }) {
 
   const stone = new THREE.MeshPhysicalMaterial({
     map: speckleTexture('#e4d5bd', 13),
-    roughness: 0.36,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.25,
-    envMapIntensity: 0.8,
+    bumpMap: grainBumpTexture(19, 256, 6),
+    bumpScale: 0.06,
+    roughness: 0.26,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.12,
+    envMapIntensity: 1.0,
   });
   const woodMat = new THREE.MeshPhysicalMaterial({
     map: repeatTex(darkWoodTexture(5, '#4b3020', '#26170f'), 1.2, 1.2),
@@ -440,7 +518,7 @@ function makeMug({ position, scale = 1, rotationY = 0 }) {
 
 function makeBook({ w, h, d, color, pagesTexture }) {
   const group = new THREE.Group();
-  const coverMat = new THREE.MeshStandardMaterial({ color, roughness: 0.82, metalness: 0 });
+  const coverMat = new THREE.MeshPhysicalMaterial({ color, roughness: 0.74, metalness: 0, sheen: 0.5, sheenRoughness: 0.75, sheenColor: new THREE.Color(0xd9c4a8) });
   const pageMat = new THREE.MeshStandardMaterial({
     map: pagesTexture || speckleTexture('#e5d6bd', 9),
     roughness: 0.92,
@@ -693,36 +771,38 @@ function makePen({ position, rotationY = 0 }) {
   return group;
 }
 
-function addSteam(parent, origin, { wisps = 3, puffs = 12, spread = 1.0 } = {}) {
-  const geo = new THREE.SphereGeometry(1, 12, 10);
+function addSteam(parent, origin, { wisps = 3, puffs = 10, spread = 1.0 } = {}) {
+  const map = smokeTexture();
   const out = [];
   for (let w = 0; w < wisps; w++) {
     for (let k = 0; k < puffs; k++) {
-      const mat = new THREE.MeshBasicMaterial({
-        color: 0xffe3c2,
+      const mat = new THREE.SpriteMaterial({
+        map,
+        color: 0xffe4c8,
         transparent: true,
         opacity: 0,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.renderOrder = 4;
-      parent.add(mesh);
-      out.push({ mesh, wisp: w, k });
+      const sprite = new THREE.Sprite(mat);
+      sprite.renderOrder = 4;
+      parent.add(sprite);
+      out.push({ sprite, wisp: w, k });
     }
   }
   return {
     update(cycle) {
-      for (const { mesh, wisp, k } of out) {
+      for (const { sprite, wisp, k } of out) {
         const u = (cycle + wisp / wisps + k / puffs) % 1;
         const sway = (u * 2.1 + wisp * 0.7) * Math.PI * 2;
-        const x = origin.x + Math.sin(sway) * (0.05 + 0.17 * u) * spread + (wisp - 1) * 0.04;
-        const y = origin.y + u * 1.25 * spread;
-        const z = origin.z + Math.cos(sway) * 0.07 * spread;
-        mesh.position.set(x, y, z);
-        const s = (0.035 + 0.1 * u) * spread;
-        mesh.scale.set(s, s * 1.25, s);
-        mesh.material.opacity = 0.06 * Math.sin(Math.PI * u);
+        const x = origin.x + Math.sin(sway) * (0.04 + 0.2 * u) * spread + (wisp - 1) * 0.05;
+        const y = origin.y + u * 1.3 * spread;
+        const z = origin.z + Math.cos(sway) * 0.08 * spread;
+        sprite.position.set(x, y, z);
+        const s = (0.26 + 0.56 * u) * spread;
+        sprite.scale.set(s, s * 1.25, 1);
+        sprite.material.rotation = Math.sin(sway) * 0.5;
+        sprite.material.opacity = 0.15 * Math.sin(Math.PI * u);
       }
     },
   };
@@ -849,7 +929,7 @@ function buildHero() {
 
   const mug = makeMug({ position: [5.86, 0, -0.18], scale: 1.02 });
   scene.add(mug);
-  const steam = addSteam(scene, { x: 5.86, y: 0.72, z: -0.18 }, { wisps: 3, puffs: 16, spread: 1.0 });
+  const steam = addSteam(scene, { x: 5.86, y: 0.72, z: -0.18 }, { wisps: 3, puffs: 10, spread: 1.0 });
 
   const plant = makePlant({ position: [2.75, 0, 1.22], scale: 1.06 });
   scene.add(plant.group);
@@ -906,7 +986,8 @@ function buildSkills() {
 
   const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 80);
   const look = new THREE.Vector3(1.2, 0.55, 0);
-  camera.position.set(0.6, 4.5, 7.3);
+  const base = new THREE.Vector3(0.6, 4.5, 7.3);
+  camera.position.copy(base);
   camera.lookAt(look);
 
   scene.add(new THREE.HemisphereLight(0xffe6cd, 0x120c08, 0.16));
@@ -934,7 +1015,7 @@ function buildSkills() {
   keyboard.position.set(-1.42, 0, 1.02);
   keyboard.rotation.y = 0.1;
   scene.add(keyboard);
-  const alu = new THREE.MeshStandardMaterial({ color: 0x25211e, metalness: 0.72, roughness: 0.42 });
+  const alu = new THREE.MeshStandardMaterial({ color: 0x27231f, metalness: 0.88, roughness: 0.32, envMapIntensity: 1.15 });
   const caseMesh = new THREE.Mesh(new RoundedBoxGeometry(4.18, 0.2, 1.64, 4, 0.07), alu);
   caseMesh.position.y = 0.1;
   caseMesh.castShadow = true;
@@ -948,10 +1029,10 @@ function buildSkills() {
   plate.receiveShadow = true;
   keyboard.add(plate);
   addKeycaps(keyboard, {
-    key: new THREE.MeshStandardMaterial({ color: 0x38322c, roughness: 0.52, metalness: 0.08 }),
-    keyLight: new THREE.MeshStandardMaterial({ color: 0x48413a, roughness: 0.5, metalness: 0.08 }),
-    accent: new THREE.MeshStandardMaterial({ color: 0xa84b33, roughness: 0.5, metalness: 0.08 }),
-    green: new THREE.MeshStandardMaterial({ color: 0x40503d, roughness: 0.5, metalness: 0.08 }),
+    key: new THREE.MeshPhysicalMaterial({ color: 0x3b342d, roughness: 0.48, metalness: 0.05, clearcoat: 0.3, clearcoatRoughness: 0.5 }),
+    keyLight: new THREE.MeshPhysicalMaterial({ color: 0x4b433b, roughness: 0.46, metalness: 0.05, clearcoat: 0.3, clearcoatRoughness: 0.5 }),
+    accent: new THREE.MeshPhysicalMaterial({ color: 0xab4d34, roughness: 0.46, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.45 }),
+    green: new THREE.MeshPhysicalMaterial({ color: 0x425240, roughness: 0.46, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.45 }),
   });
   const badge = new THREE.Mesh(
     new THREE.BoxGeometry(1.0, 0.026, 0.012),
@@ -962,7 +1043,7 @@ function buildSkills() {
 
   const mug = makeMug({ position: [-0.02, 0, -1.22], scale: 0.95, rotationY: 0.5 });
   scene.add(mug);
-  const steam = addSteam(scene, { x: -0.02, y: 0.68, z: -1.22 }, { wisps: 3, puffs: 16, spread: 0.86 });
+  const steam = addSteam(scene, { x: -0.02, y: 0.68, z: -1.22 }, { wisps: 3, puffs: 10, spread: 0.86 });
 
   const plant = makePlant({ position: [-3.4, 0, 1.25], scale: 0.98 });
   scene.add(plant.group);
@@ -988,14 +1069,24 @@ function buildSkills() {
     </div>`;
 
   const composer = makeComposer(renderer, scene, camera, 0.34, 0.72, 0.84);
-  function update() {
-    steam.update(0.18);
-    dust.update(0.3, 0);
+  const frames = 48;
+  function update(frame = 0) {
+    const cycle = frame / frames;
+    const a = cycle * Math.PI * 2;
+    camera.position.set(
+      base.x + Math.sin(a) * 0.16,
+      base.y + Math.sin(a * 2 + 0.4) * 0.05,
+      base.z + Math.cos(a) * 0.16
+    );
+    camera.lookAt(look);
+    steam.update(cycle);
+    dust.update(cycle, 0.14);
     for (const { pivot, phase } of plant.leaves) {
-      pivot.rotation.z = 0.035 * Math.sin(phase * 1.7);
+      pivot.rotation.z = 0.04 * Math.sin(a + phase);
     }
+    lamp.point.intensity = 2.4 + 0.12 * Math.sin(a * 3 + 0.8);
   }
-  return { update, render: () => composer.render(), frames: 1 };
+  return { update, render: () => composer.render(), frames };
 }
 
 /* ------------------------------- CONTRIBUTION ------------------------------ */
@@ -1047,7 +1138,7 @@ function buildContrib(stats) {
   key.position.set(3.2 - 4.2, 7.4, 4.6);
   key.target.position.set(3.2, 0.35, 0);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(4096, 4096);
   key.shadow.bias = -0.0005;
   key.shadow.normalBias = 0.02;
   key.shadow.radius = 4;
@@ -1069,10 +1160,12 @@ function buildContrib(stats) {
 
   const slabMat = new THREE.MeshPhysicalMaterial({
     map: repeatTex(darkWoodTexture(17, '#3a2418', '#1c100a'), 1.6, 0.8),
-    roughness: 0.4,
-    clearcoat: 0.36,
-    clearcoatRoughness: 0.38,
-    envMapIntensity: 0.7,
+    bumpMap: repeatTex(grainBumpTexture(73, 1024, 60), 1.6, 0.8),
+    bumpScale: 0.18,
+    roughness: 0.36,
+    clearcoat: 0.42,
+    clearcoatRoughness: 0.3,
+    envMapIntensity: 0.85,
   });
   const slab = new THREE.Mesh(new RoundedBoxGeometry(boardW, 0.2, boardD, 4, 0.06), slabMat);
   slab.position.set(bx, -0.1, bz);
@@ -1127,15 +1220,17 @@ function buildContrib(stats) {
   topPlane.receiveShadow = true;
   scene.add(topPlane);
 
-  const zeroMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1f, roughness: 0.52, metalness: 0.35 });
+  const zeroMat = new THREE.MeshPhysicalMaterial({ color: 0x3a2a1f, roughness: 0.46, metalness: 0.35, clearcoat: 0.25, clearcoatRoughness: 0.4 });
   const levelMats = BLOCK_LEVELS.map(
     (l) =>
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshPhysicalMaterial({
         color: l.color,
         emissive: l.emissive,
         emissiveIntensity: l.ei,
-        roughness: l.rough,
+        roughness: l.rough * 0.85,
         metalness: l.metal,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.28,
       })
   );
   const blockGeo = new RoundedBoxGeometry(0.112, 1, 0.212, 2, 0.012);
@@ -1205,7 +1300,60 @@ function buildContrib(stats) {
 
 /* -------------------------------- LANGUAGES ------------------------------- */
 
+const LANG_FRAMES = 48;
+
 function buildLanguages(stats) {
+  const renderer = newRenderer();
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(BG);
+  setupEnvironment(scene, renderer, 0.24);
+  scene.fog = new THREE.FogExp2(BG, 0.02);
+
+  const desk = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 12),
+    new THREE.MeshPhysicalMaterial({
+      map: repeatTex(darkWoodTexture(23, '#3b2619', '#20130c'), 2.2, 1.0),
+      bumpMap: repeatTex(grainBumpTexture(67, 1024, 80), 2.2, 1.0),
+      bumpScale: 0.22,
+      roughness: 0.4,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.3,
+      envMapIntensity: 0.78,
+    })
+  );
+  desk.rotation.x = -Math.PI / 2;
+  desk.receiveShadow = true;
+  scene.add(desk);
+
+  const wall = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 10),
+    new THREE.MeshStandardMaterial({ color: 0x17110e, roughness: 1 })
+  );
+  wall.position.set(0, 4.5, -3.6);
+  scene.add(wall);
+
+  const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 60);
+  const look = new THREE.Vector3(0, 0.45, 0);
+  const base = new THREE.Vector3(0, 2.7, 5.2);
+  camera.position.copy(base);
+  camera.lookAt(look);
+
+  scene.add(new THREE.HemisphereLight(0xffe3c8, 0x120c08, 0.14));
+  const rim = new THREE.DirectionalLight(0x93a8bd, 0.5);
+  rim.position.set(-6, 4, -4);
+  scene.add(rim);
+
+  const sweep = new THREE.SpotLight(0xffc38a, 150, 24, 0.72, 0.95, 2);
+  sweep.position.set(0, 5.2, 3.6);
+  sweep.target.position.set(0, 0, 1.2);
+  scene.add(sweep, sweep.target);
+
+  const ember = new THREE.PointLight(0xff9450, 14, 10, 2);
+  ember.position.set(6.5, 1.4, -1.4);
+  scene.add(ember);
+
+  const dust = addDust(scene, 56, { x: [-5.2, 5.2], y: [0.4, 2.6], z: [-2.2, 2.4] }, 0.42);
+
   const palette = ['#e89a5a', '#eadfcd', '#c9a15e', '#8d9a6c', '#c97a58', '#8a7767'];
   const langs = stats.languages.slice(0, 6);
   if (stats.languages.length > 6) {
@@ -1232,15 +1380,38 @@ function buildLanguages(stats) {
     })
     .join('');
   overlay.innerHTML = `
+    <div class="lang-scrim"></div>
     <div class="lang-wrap">
       <div class="lang-head">
         <div class="lang-title">Bahasa pemrograman</div>
         <div class="lang-note">berdasarkan ukuran kode repo publik</div>
       </div>
-      <div class="lang-bar">${segs}</div>
+      <div class="lang-bar">${segs}<span class="lang-sheen" id="lang-sheen"></span></div>
       <div class="lang-grid">${cells}</div>
     </div>`;
-  return { update() {}, frames: 1, render: null };
+  const sheen = document.getElementById('lang-sheen');
+
+  const composer = makeComposer(renderer, scene, camera, 0.34, 0.7, 0.84);
+  function update(frame = 0) {
+    const cycle = frame / LANG_FRAMES;
+    const a = cycle * Math.PI * 2;
+    camera.position.set(
+      base.x + Math.sin(a) * 0.14,
+      base.y + Math.sin(a * 2 + 0.5) * 0.05,
+      base.z + Math.cos(a) * 0.14
+    );
+    camera.lookAt(look);
+    const pos = 0.5 - 0.5 * Math.cos(a);
+    sweep.position.x = -5.4 + pos * 10.8;
+    sweep.intensity = 130 + 26 * Math.sin(a * 2 + 0.4);
+    ember.intensity = 14 + 3 * Math.sin(a + 0.9);
+    dust.update(cycle, 0.1);
+    if (sheen) {
+      sheen.style.left = `${pos * 100}%`;
+      sheen.style.opacity = String(Math.sin(Math.PI * pos));
+    }
+  }
+  return { update, render: () => composer.render(), frames: LANG_FRAMES };
 }
 
 /* ---------------------------------- MAIN ---------------------------------- */
